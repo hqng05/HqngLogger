@@ -1,0 +1,21 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# ChatLogger - config.yml
+# MiniMessage formatting is supported for all message fields.
+# Available placeholders: <player>
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Broadcast message sent to all players when someone successfully logs in via AuthMe.
+# Placeholder: <player> → the player's display name
+join-message: "<gray>[<color:#FFC0CB>+<gray>]<reset> <player>"
+
+# Broadcast message sent to all players when someone leaves the server.
+# Placeholder: <player> → the player's display name
+leave-message: "<gray>[<red>-<gray>]<reset> <player>"
+
+# Commands that will NOT be logged or forwarded to alert recipients.
+# List command names WITHOUT the leading "/", e.g. "login", "register".
+blacklist-commands:
+  - login
+  - register
+  - l
+  - reg

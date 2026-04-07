@@ -1,0 +1,16 @@
+name: ChatLogger
+version: '${project.version}'
+main: dev.hytical.logger.ChatLogger
+api-version: '1.21'
+load: STARTUP
+authors: [ Hytical ]
+website: https://qhuyy.tech
+description: Logs OP commands and chat activity; custom join/leave messages via AuthMe.
+
+softdepend:
+  - AuthMe
+
+permissions:
+  oplogger.alert:
+    description: Allows non-OP players to receive OP-activity alerts (commands & chat).
+    default: op
