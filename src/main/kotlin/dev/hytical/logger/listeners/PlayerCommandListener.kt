@@ -9,7 +9,6 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerCommandPreprocessEvent
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 
 /**
  * Listens to [PlayerCommandPreprocessEvent] and:
@@ -20,32 +19,28 @@ import java.time.format.DateTimeFormatter
  */
 class PlayerCommandListener(private val plugin: ChatLogger) : Listener {
 
-    private val timeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
-
-    private val commandAlertPattern =
-        "<yellow>⚡ <white><time> ┃ <gradient:#FFD700:#FFA500><player><reset> <dark_gray>➜ <aqua>/<command>"
+    private val timeFormatter = plugin.timeFormatter
+    private val commandAlertPattern = plugin.configManager.commandMessageConsole
+    private val playerAlertPattern = plugin.configManager.commandMessagePlayer
 
     @EventHandler
     fun onPlayerCommand(event: PlayerCommandPreprocessEvent) {
         val sender: Player = event.player
 
-        val commandName: String = event.message
-            .removePrefix("/")
-            .split(" ")
-            .first()
-            .lowercase()
+        val command: String = event.message.removePrefix("/")
 
-        if (commandName in plugin.blacklistCommands) return
+        if (command in plugin.blacklistCommands) return
 
         val currentTime: String = LocalDateTime.now().format(timeFormatter)
 
         val resolver: TagResolver = TagResolver.builder()
             .tag("player", Tag.inserting(Component.text(sender.name)))
             .tag("time", Tag.inserting(Component.text(currentTime)))
-            .tag("command", Tag.inserting(Component.text(commandName)))
+            .tag("command", Tag.inserting(Component.text(command)))
             .build()
 
         val alertMessage = plugin.miniMessage(commandAlertPattern, resolver)
+        val alertPlayerMessage = plugin.miniMessage(playerAlertPattern, resolver)
 
         plugin.adventure.console().sendMessage(alertMessage)
 
@@ -55,7 +50,7 @@ class PlayerCommandListener(private val plugin: ChatLogger) : Listener {
             }
 
         alertPlayers.forEach { recipient ->
-            plugin.adventure.player(recipient).sendMessage(alertMessage)
+            plugin.adventure.player(recipient).sendMessage(alertPlayerMessage)
         }
     }
 }

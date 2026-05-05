@@ -3,7 +3,7 @@ version: '${project.version}'
 main: dev.hytical.logger.ChatLogger
 api-version: '1.21'
 load: STARTUP
-authors: [ Hytical ]
+authors: [ wh2sperx ]
 website: https://qhuyy.tech
 description: Logs OP commands and chat activity; custom join/leave messages via AuthMe.
 

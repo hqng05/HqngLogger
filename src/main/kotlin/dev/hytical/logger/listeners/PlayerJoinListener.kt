@@ -12,7 +12,7 @@ import org.bukkit.event.player.PlayerJoinEvent
 
 class PlayerJoinListener(private val plugin: ChatLogger) : Listener {
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     fun onPlayerJoin(event: PlayerJoinEvent) {
         event.joinMessage(null)
     }

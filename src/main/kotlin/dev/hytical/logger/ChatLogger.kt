@@ -10,10 +10,12 @@ import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.MiniMessage
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver
 import org.bukkit.plugin.java.JavaPlugin
+import java.time.format.DateTimeFormatter
 
 class ChatLogger : JavaPlugin() {
 
     val blacklistCommands: MutableSet<String> = mutableSetOf()
+    val timeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
     lateinit var adventure: BukkitAudiences
         private set

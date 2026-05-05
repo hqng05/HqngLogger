@@ -17,7 +17,7 @@ import org.bukkit.event.player.PlayerQuitEvent
  */
 class PlayerLeaveListener(private val plugin: ChatLogger) : Listener {
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     fun onPlayerLeave(event: PlayerQuitEvent) {
         event.quitMessage(null)
 

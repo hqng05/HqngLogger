@@ -10,7 +10,6 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 
 /**
  * Listens to [AsyncChatEvent] and:
@@ -20,11 +19,9 @@ import java.time.format.DateTimeFormatter
  */
 class PlayerChatListener(private val plugin: ChatLogger) : Listener {
 
-    private val timeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
-
-    private val opChatPattern = "💬 <white><time> ┃ <gradient:#6000FF:#FF0000><player><reset>: <gray><message>"
-
-    private val normalChatPattern = "💬 <white><time> ┃ <color:#FFB6C1><player><reset>: <gray><message>"
+    private val timeFormatter = plugin.timeFormatter
+    private val chatAlert = plugin.configManager.chatMessageNormal
+    private val staffChatAlert = plugin.configManager.chatMessageStaff
 
     @EventHandler(priority = EventPriority.MONITOR)
     fun onPlayerChat(event: AsyncChatEvent) {
@@ -37,22 +34,12 @@ class PlayerChatListener(private val plugin: ChatLogger) : Listener {
             .tag("message", Tag.inserting(event.message()))
             .build()
 
-        val pattern = if (isOpOrAlert(sender)) opChatPattern else normalChatPattern
+        val pattern = if (isOpOrAlert(sender)) staffChatAlert else chatAlert
         val formattedMessage = plugin.miniMessage(pattern, resolver)
 
         plugin.adventure.console().sendMessage(formattedMessage)
-
-        val alertPlayers: List<Player> = plugin.server.onlinePlayers
-            .filter { recipient -> isOpOrAlert(recipient) && recipient != sender }
-
-        alertPlayers.forEach { recipient ->
-            plugin.adventure.player(recipient).sendMessage(formattedMessage)
-        }
     }
 
-    /**
-     * Returns `true` if [player] has OP status or the `oplogger.alert` permission.
-     */
     private fun isOpOrAlert(player: Player): Boolean {
         return player.isOp || player.hasPermission("oplogger.alert")
     }
