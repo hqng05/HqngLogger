@@ -1,4 +1,4 @@
-package dev.hytical.logger.storage
+package tech.qhuyy.logger.storage
 
 import org.bukkit.configuration.file.FileConfiguration
 
@@ -19,18 +19,6 @@ class ConfigManager(private val config: FileConfiguration) {
             "leave-message",
             "<gray>[<red>-<gray>]<reset> <color:333333><player>"
         ) ?: "<gray>[<red>-<gray>]<reset> <color:333333><player>"
-
-    val chatMessageNormal: String
-        get() = config.getString(
-            "chat-message.normal",
-            "<aqua><time> <green><player></green> <dark_gray>›</dark_gray> <white><message>"
-        ) ?: "<aqua><time> <green><player></green> <dark_gray>›</dark_gray> <white><message>"
-
-    val chatMessageStaff: String
-        get() = config.getString(
-            "chat-message.staff",
-            "<aqua><time> <red><player></red> <dark_gray>›</dark_gray> <white><message>"
-        ) ?: "<aqua><time> <red><player></red> <dark_gray>›</dark_gray> <white><message>"
 
     val commandMessageConsole: String
         get() = config.getString(

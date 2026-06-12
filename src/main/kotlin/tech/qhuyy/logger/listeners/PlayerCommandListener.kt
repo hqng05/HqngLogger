@@ -1,6 +1,6 @@
-package dev.hytical.logger.listeners
+package tech.qhuyy.logger.listeners
 
-import dev.hytical.logger.ChatLogger
+import tech.qhuyy.logger.HqngLogger
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.tag.Tag
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver
@@ -10,14 +10,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerCommandPreprocessEvent
 import java.time.LocalDateTime
 
-/**
- * Listens to [PlayerCommandPreprocessEvent] and:
- *  1. Skips commands that are present in the [ChatLogger.blacklistCommands] set.
- *  2. Logs the command to the server console.
- *  3. Forwards the alert to all online players with OP or `oplogger.alert` permission,
- *     excluding the original sender.
- */
-class PlayerCommandListener(private val plugin: ChatLogger) : Listener {
+class PlayerCommandListener(private val plugin: HqngLogger) : Listener {
 
     private val timeFormatter = plugin.timeFormatter
     private val commandAlertPattern = plugin.configManager.commandMessageConsole
@@ -27,9 +20,9 @@ class PlayerCommandListener(private val plugin: ChatLogger) : Listener {
     fun onPlayerCommand(event: PlayerCommandPreprocessEvent) {
         val sender: Player = event.player
 
-        val command: String = event.message.removePrefix("/")
+        val command: String = event.message.drop(1)
 
-        if (command in plugin.blacklistCommands) return
+        if (command.split(" ")[0] in plugin.blacklistCommands) return
 
         val currentTime: String = LocalDateTime.now().format(timeFormatter)
 

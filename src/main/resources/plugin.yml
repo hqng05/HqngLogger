@@ -1,6 +1,6 @@
 name: ChatLogger
-version: '${project.version}'
-main: dev.hytical.logger.ChatLogger
+version: '1.0.0'
+main: tech.qhuyy.logger.HqngLogger
 api-version: '1.21'
 load: STARTUP
 authors: [ wh2sperx ]

@@ -1,6 +1,6 @@
-package dev.hytical.logger.listeners
+package tech.qhuyy.logger.listeners
 
-import dev.hytical.logger.ChatLogger
+import tech.qhuyy.logger.HqngLogger
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.tag.Tag
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver
@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerQuitEvent
  *  - Suppresses the vanilla quit message.
  *  - Broadcasts the custom MiniMessage leave notification to all players.
  */
-class PlayerLeaveListener(private val plugin: ChatLogger) : Listener {
+class PlayerLeaveListener(private val plugin: HqngLogger) : Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     fun onPlayerLeave(event: PlayerQuitEvent) {

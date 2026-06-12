@@ -12,12 +12,8 @@ join-message: "<gray>[<color:#FFC0CB>+<gray>]<reset> <player>"
 # Placeholder: <player> → the player's display name
 leave-message: "<gray>[<red>-<gray>]<reset> <player>"
 
-chat-message:
-  normal: "<aqua><time> <green><player></green> <dark_gray>›</dark_gray> <white><message>"
-  staff: "<aqua><time> <red><player></red> <dark_gray>›</dark_gray> <white><message>"
-
 command-message:
-  console: "<dark_gray>━━ <reset>┌─[<aqua><time><reset>]<newline><dark_gray>━━ <reset>└─<green><player><reset> <dark_gray>› <white>/<command>"
+  console: "[<aqua><time><reset>] <green><player><reset> <dark_gray>› <white>/<command>"
   player: "<gray><time> <dark_gray>•</dark_gray> <green><player></green> <dark_gray>›</dark_gray> <white>/<command>"
 
 # Commands that will NOT be logged or forwarded to alert recipients.

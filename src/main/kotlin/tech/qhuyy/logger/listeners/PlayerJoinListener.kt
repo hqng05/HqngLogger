@@ -1,6 +1,6 @@
-package dev.hytical.logger.listeners
+package tech.qhuyy.logger.listeners
 
-import dev.hytical.logger.ChatLogger
+import tech.qhuyy.logger.HqngLogger
 import fr.xephi.authme.events.LoginEvent
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.minimessage.tag.Tag
@@ -10,7 +10,7 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
 
-class PlayerJoinListener(private val plugin: ChatLogger) : Listener {
+class PlayerJoinListener(private val plugin: HqngLogger) : Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     fun onPlayerJoin(event: PlayerJoinEvent) {
