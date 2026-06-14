@@ -1,4 +1,4 @@
-name: ChatLogger
+name: HqngLogger
 version: '1.0.0'
 main: tech.qhuyy.logger.HqngLogger
 api-version: '1.21'
